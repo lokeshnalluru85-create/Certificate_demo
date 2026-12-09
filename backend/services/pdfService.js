@@ -29,6 +29,7 @@ const findChromeExecutable = () => {
 
   const caches = [
     process.env.PUPPETEER_CACHE_DIR,
+    path.resolve(__dirname, '../.cache/puppeteer'),
     path.join(os.homedir(), '.cache', 'puppeteer'),
     process.env.TEMP ? path.join(process.env.TEMP, 'puppeteer') : null,
     process.env.LOCALAPPDATA

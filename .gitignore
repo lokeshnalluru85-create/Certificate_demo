@@ -3,6 +3,7 @@ dist/
 .env
 *.log
 .DS_Store
+backend/.cache/
 backend/uploads/photos/*
 backend/uploads/pdfs/*
 !backend/uploads/photos/.gitkeep
