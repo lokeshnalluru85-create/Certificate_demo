@@ -1,0 +1,16 @@
+{
+  "name": "astrayu-certificate-generator",
+  "version": "1.0.0",
+  "description": "Astrayu Certificate Generator - Full MERN Stack",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "start:backend": "npm start --prefix backend",
+    "build:frontend": "npm run build --prefix frontend"
+  },
+  "keywords": ["certificate", "mern", "astrayu"],
+  "author": "Astrayu",
+  "license": "ISC"
+}

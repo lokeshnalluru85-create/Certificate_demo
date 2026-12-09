@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.log
+.DS_Store
+backend/uploads/photos/*
+backend/uploads/pdfs/*
+!backend/uploads/photos/.gitkeep
+!backend/uploads/pdfs/.gitkeep
+backend/config/gcp-service-account.json
+.vercel
