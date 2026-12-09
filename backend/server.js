@@ -17,6 +17,7 @@ ensureLocalDirs();
 
 const allowedOrigins = [
   process.env.FRONTEND_URL,
+  'https://certificate-demo-henna.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ].filter(Boolean);
