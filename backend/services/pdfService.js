@@ -104,6 +104,12 @@ const generateCertificatePdf = async (certificateData) => {
       timeout: 60000,
     });
 
+    // Do not generate a PDF until embedded student/QR images are decoded.
+    await page.waitForFunction(
+      () => Array.from(document.images).every((image) => image.complete && image.naturalWidth > 0),
+      { timeout: 15000 }
+    );
+
     await page.evaluateHandle('document.fonts.ready');
 
     // Ensure the certificate fills the page with no overflow/whitespace

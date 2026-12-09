@@ -12,7 +12,7 @@ const {
 } = require('../services/storageService');
 
 const bufferToDataUrl = (buffer, mime = 'image/jpeg') =>
-  `data:${mime};base64,${buffer.toString('base64')}`;
+  `data:${mime === 'image/jpg' ? 'image/jpeg' : mime};base64,${buffer.toString('base64')}`;
 const DEMO_ROLL_NO = 'NPTEL25CS79S1530061586';
 const DEMO_COURSE_NAME = 'Privacy and Security in Online Social Media';
 
@@ -96,7 +96,16 @@ const generateCertificate = async (req, res) => {
     });
     uploadedPhotoId = photoUpload.fileId;
 
-    const photoDataUrl = bufferToDataUrl(req.file.buffer, req.file.mimetype);
+    // Use the exact photo stored for this certificate so PDF generation and
+    // later QR verification render the same Google Drive file.
+    const storedPhotoBuffer = await downloadFileBuffer(photoUpload.fileId);
+    if (!storedPhotoBuffer) {
+      throw new Error('Uploaded student photo could not be retrieved from storage');
+    }
+    const photoDataUrl = bufferToDataUrl(
+      storedPhotoBuffer,
+      photoUpload.mimeType || req.file.mimetype
+    );
     const issueDate = new Date();
 
     const certPayload = {
