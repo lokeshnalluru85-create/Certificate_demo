@@ -15,6 +15,15 @@ const findChromeExecutable = () => {
     return process.env.PUPPETEER_EXECUTABLE_PATH;
   }
 
+  // Prefer Puppeteer's own resolved path so custom cache locations used by
+  // Render and other hosts are handled consistently.
+  try {
+    const puppeteerPath = puppeteer.executablePath();
+    if (fs.existsSync(puppeteerPath)) return puppeteerPath;
+  } catch (_error) {
+    // Fall back to the common cache locations below when Chrome is not found.
+  }
+
   const caches = [
     process.env.PUPPETEER_CACHE_DIR,
     path.join(os.homedir(), '.cache', 'puppeteer'),

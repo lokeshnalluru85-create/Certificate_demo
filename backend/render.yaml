@@ -3,7 +3,7 @@ services:
     name: astrayu-certificate-api
     runtime: node
     rootDir: backend
-    buildCommand: npm install
+    buildCommand: PUPPETEER_SKIP_DOWNLOAD=true npm install && npm run install:chrome
     startCommand: npm start
     envVars:
       - key: NODE_ENV
