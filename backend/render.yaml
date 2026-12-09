@@ -3,13 +3,15 @@ services:
     name: astrayu-certificate-api
     runtime: node
     rootDir: backend
-    buildCommand: PUPPETEER_SKIP_DOWNLOAD=true npm install && npm run install:chrome
+    buildCommand: PUPPETEER_CACHE_DIR=/opt/render/.cache/puppeteer PUPPETEER_SKIP_DOWNLOAD=true npm install && PUPPETEER_CACHE_DIR=/opt/render/.cache/puppeteer npm run install:chrome
     startCommand: npm start
     envVars:
       - key: NODE_ENV
         value: production
       - key: PORT
         value: 10000
+      - key: PUPPETEER_CACHE_DIR
+        value: /opt/render/.cache/puppeteer
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
